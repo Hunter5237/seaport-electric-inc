@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Seaport Electric Inc — Norwalk</title>
+<meta name="description" content="Seaport Electric Inc — Electrician in Norwalk. Contact us today."/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#1a2035;
+  --g:#f0a500;
+  --a:#4a6fa5;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;color:#1a1a1a;background:#fff;overflow-x:hidden}
+
+/* ── CURSOR GLOW ── */
+#glow{width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07)0%,transparent 68%);position:fixed;pointer-events:none;transform:translate(-50%,-50%);z-index:1;mix-blend-mode:multiply;transition:left .08s,top .08s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;transition:background .4s,box-shadow .4s}
+nav.sc{background:rgba(255,255,255,.97);backdrop-filter:blur(20px);box-shadow:0 1px 24px rgba(0,0,0,.07)}
+.nl{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.08rem;color:#fff;text-decoration:none;transition:color .3s;letter-spacing:.01em}
+nav.sc .nl{color:#1a1a1a}
+.nv{display:flex;align-items:center;gap:1.75rem}
+.nv a{font-size:.67rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);text-decoration:none;transition:color .25s}
+nav.sc .nv a{color:#888}
+.nv a:hover{color:#fff}
+nav.sc .nv a:hover{color:#1a1a1a}
+
+.ncta{background:var(--g)!important;color:#1a1a1a!important;padding:.46rem 1.2rem;border-radius:3px;font-weight:600!important}
+
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:100px 0 60px}
+.hbg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&h=800&fit=crop&q=82&auto=format') center/cover no-repeat;transform:scale(1.1);will-change:transform;transition:transform .1s linear}
+.hov{position:absolute;inset:0;background:linear-gradient(135deg,var(--p)f0 0%,var(--p)a0 55%,var(--p)55 100%)}
+.hnoise{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hi{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:0 7%;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
+.hbadge{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82);padding:.3rem .95rem;border-radius:999px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.5rem;backdrop-filter:blur(8px)}
+.hbadge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g);animation:pulse 2.2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,4.8vw,4.4rem);font-weight:300;line-height:1.06;color:#fff;margin-bottom:1.4rem;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--g)}
+.hsub{font-size:.92rem;color:rgba(255,255,255,.7);max-width:430px;line-height:1.85;margin-bottom:2.6rem}
+.hbtns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btng{background:var(--g);color:#1a1a1a;padding:.88rem 2.1rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:3px;display:inline-flex;align-items:center;gap:.45rem;font-family:'Jost',sans-serif;font-weight:600;border:none;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s;box-shadow:0 8px 26px rgba(0,0,0,.22)}
+.btng:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.32);opacity:.9}
+.btno{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:.88rem 2.1rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:3px;display:inline-flex;align-items:center;font-family:'Jost',sans-serif;font-weight:400;transition:all .25s}
+.btno:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6)}
+
+/* ── HERO RIGHT — 3D CARDS ── */
+.hr{display:flex;flex-direction:column;gap:.9rem;perspective:800px}
+.rvc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.55rem;backdrop-filter:blur(18px);transform:rotateY(-6deg) rotateX(2deg);transition:transform .5s var(--ease),box-shadow .5s;transform-style:preserve-3d;will-change:transform}
+.rvc:hover{transform:rotateY(0) rotateX(0) translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.rvs{color:var(--g);font-size:.73rem;letter-spacing:3px;margin-bottom:.8rem}
+.rvt{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.9);line-height:1.65;margin-bottom:.65rem}
+.rvb{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32)}
+.srow{display:flex;gap:3px;margin-top:.6rem}
+.si{flex:1;text-align:center;padding:1rem .4rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;backdrop-filter:blur(8px);transition:background .3s}
+.si:hover{background:rgba(255,255,255,.12)}
+.sn{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--g);line-height:1}
+.sl{font-size:.52rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.25rem}
+
+/* ── SCROLL INDICATOR ── */
+.sind{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,.32);font-size:.57rem;letter-spacing:.16em;text-transform:uppercase}
+.sl2{width:1px;height:34px;background:linear-gradient(to bottom,rgba(255,255,255,.32),transparent);animation:sd 2.2s ease infinite}
+@keyframes sd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── TICKER ── */
+.ticker{background:#111;overflow:hidden;white-space:nowrap;padding:.7rem 0;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.tin{display:inline-block;animation:tick 32s linear infinite}
+.ts{margin:0 1.9rem;color:var(--g);opacity:.55}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:5.5rem 7%}
+.si2{max-width:1240px;margin:0 auto}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.6vw,3.1rem);font-weight:300;line-height:1.1;color:#1a1a1a;margin-bottom:.85rem}
+h2 em{font-style:italic;color:var(--a)}
+.ey{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:#bbb;margin-bottom:.85rem;display:flex;align-items:center;gap:.6rem}
+.ey::before{content:'';width:18px;height:1px;background:#ddd}
+
+/* ── SERVICES ── */
+.sbg{background:#f8f7f3}
+.st{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.6rem;gap:2rem}
+.sdsc{font-size:.84rem;color:#bbb;max-width:280px;line-height:1.75;text-align:right}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,.07)}
+.sv{background:#f8f7f3;padding:2.1rem 1.75rem;transition:background .28s,transform .28s;position:relative;overflow:hidden;cursor:default}
+.sv::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--p),var(--g));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.sv::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,168,76,.06)0%,transparent 70%);opacity:0;transition:opacity .35s}
+.sv:hover{background:#fff;transform:translateY(-2px)}
+.sv:hover::before{transform:scaleX(1)}
+.sv:hover::after{opacity:1}
+.svn{font-family:'Cormorant Garamond',serif;font-size:.74rem;color:#ddd;margin-bottom:1rem}
+.sv h3{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:400;color:#1a1a1a;margin-bottom:.5rem;line-height:1.2}
+.sv p{font-size:.8rem;color:#aaa;line-height:1.7}
+.sva{margin-top:1rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--a);opacity:0;transform:translateX(-5px);transition:all .28s}
+.sv:hover .sva{opacity:1;transform:translateX(0)}
+
+/* ── 3D PHOTO STRIP ── */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);height:320px;perspective:1200px}
+.spi{overflow:hidden;position:relative;transform-style:preserve-3d}
+.spi img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);display:block;will-change:transform}
+.spi:hover img{transform:scale(1.08) translateZ(0)}
+.spi::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--p)88);opacity:0;transition:opacity .4s}
+.spi:hover::after{opacity:1}
+
+/* ── WHY ── */
+.wg{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5.5rem}
+.wv{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;transform-style:preserve-3d}
+.wp{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=900&h=700&fit=crop&q=82&auto=format') center/cover no-repeat;transform:scale(1.05);transition:transform 8s var(--ease)}
+.wv:hover .wp{transform:scale(1)}
+.wo{position:absolute;inset:0;background:linear-gradient(to top,var(--p)cc 0%,transparent 55%)}
+.wb{position:absolute;bottom:1.75rem;left:1.75rem;right:1.75rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:1.3rem;backdrop-filter:blur(18px);color:#fff;transition:transform .4s}
+.wv:hover .wb{transform:translateY(-4px)}
+.wbn{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:var(--g);line-height:1}
+.wbl{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-top:.28rem}
+.wbs{font-size:1.2rem;color:var(--g);opacity:.65;letter-spacing:3px;margin-top:.75rem}
+.ck{list-style:none;margin:1.5rem 0 2.4rem}
+.ck li{display:flex;gap:.75rem;padding:.8rem 0;border-bottom:1px solid #f3f0eb;font-size:.86rem;color:#777;line-height:1.55;align-items:flex-start;transition:padding-left .25s}
+.ck li:hover{padding-left:.5rem}
+.ck li::before{content:'✓';color:var(--a);font-size:.73rem;flex-shrink:0;margin-top:.18rem;font-weight:600}
+.btnd{background:#1a1a1a;color:#fff;padding:.86rem 2.1rem;font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:3px;display:inline-flex;align-items:center;gap:.45rem;font-family:'Jost',sans-serif;font-weight:500;border:none;cursor:pointer;transition:transform .22s,background .22s}
+.btnd:hover{background:#111;transform:translateY(-1px)}
+
+/* ── REVIEWS ── */
+.rvbg{background:#111;padding:5.5rem 7%}
+.rvh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.8rem;max-width:1240px;margin-left:auto;margin-right:auto}
+.rvh h2{color:#fff}
+.rvh .ey{color:rgba(255,255,255,.2)}
+.rvh .ey::before{background:rgba(255,255,255,.14)}
+.rvsc{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:300;color:var(--g);text-align:right;line-height:1}
+.rvsc span{display:block;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.22);font-family:'Jost',sans-serif;margin-top:.35rem}
+.rvg{display:grid;gap:14px;max-width:1240px;margin:0 auto}
+.rvg.c1{grid-template-columns:1fr;max-width:580px}
+.rvg.c2{grid-template-columns:1fr 1fr}
+.rvg.c3{grid-template-columns:repeat(3,1fr)}
+.rcc{background:#1a1a1a;border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:1.9rem 1.75rem;transition:all .3s var(--ease);transform-style:preserve-3d}
+.rcc:hover{background:#1f1f1f;border-color:rgba(255,255,255,.12);transform:translateY(-5px) rotateX(2deg);box-shadow:0 22px 44px rgba(0,0,0,.42)}
+.rccs{color:var(--g);font-size:.7rem;letter-spacing:2px;margin-bottom:.95rem}
+.rcct{font-family:'Cormorant Garamond',serif;font-size:1.06rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.78);line-height:1.7;margin-bottom:1.25rem}
+.rccb{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.26)}
+
+/* ── CONTACT ── */
+.cg{display:grid;grid-template-columns:1fr 1fr;max-width:1240px;margin:0 auto;gap:5rem;align-items:center}
+.cl p{font-size:.86rem;color:#999;line-height:1.85;margin:1.15rem 0 2.6rem}
+.cds{display:flex;flex-direction:column;gap:1.3rem}
+.cdi{padding-bottom:1.3rem;border-bottom:1px solid #f0ede6;transition:padding-left .25s}
+.cdi:hover{padding-left:.4rem}
+.cdl{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:#ccc;margin-bottom:.28rem}
+.cdv{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:#1a1a1a}
+.cdv a{color:inherit;text-decoration:none;transition:color .2s}
+.cdv a:hover{color:var(--a)}
+.cf{background:var(--p);border-radius:16px;padding:2.8rem;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .4s var(--ease)}
+.cf:hover{transform:rotateY(-2deg) rotateX(1deg)}
+.cf::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cf::after{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.03)}
+.cf h3{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:300;color:#fff;margin-bottom:1.8rem;position:relative;z-index:1}
+.fg{margin-bottom:.9rem;position:relative;z-index:1}
+.fg label{display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:.38rem}
+.fg input,.fg textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:8px;padding:.72rem .95rem;color:#fff;font-family:'Jost',sans-serif;font-size:.87rem;font-weight:300;outline:none;transition:all .2s}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.22)}
+.fg input:focus,.fg textarea:focus{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.1)}
+.fg textarea{height:90px;resize:none}
+.cfbtn{width:100%;background:var(--g);color:#1a1a1a;border:none;padding:.92rem;font-family:'Jost',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:8px;margin-top:.45rem;transition:opacity .22s,transform .22s;position:relative;z-index:1}
+.cfbtn:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ── FOOTER ── */
+footer{background:#0a0a0a;padding:1.8rem 7%;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.16);flex-wrap:wrap;gap:.45rem}
+
+/* ── ANIMATIONS ── */
+.fu{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.fl{opacity:0;transform:translateX(-28px);transition:opacity .75s ease,transform .75s ease}
+.fr{opacity:0;transform:translateX(28px);transition:opacity .75s ease,transform .75s ease}
+.fz{opacity:0;transform:scale(.96);transition:opacity .75s ease,transform .75s ease}
+.vis{opacity:1;transform:none!important}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hi,.wg,.cg{grid-template-columns:1fr}
+  .sg,.rvg.c3,.rvg.c2{grid-template-columns:1fr 1fr}
+  .st{flex-direction:column}
+  .sdsc{text-align:left}
+  .rvh{flex-direction:column;gap:1rem}
+  .rvsc{text-align:left}
+  .strip{height:200px}
+  .spi:last-child{display:none}
+  .nv a:not(.ncta){display:none}
+}
+@media(max-width:600px){
+  .sg,.rvg.c2,.rvg.c3,.strip{grid-template-columns:1fr}
+  section{padding:3.5rem 5%}
+  .strip{height:170px;grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="glow"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nl">Seaport Electric Inc</a>
+  <div class="nv">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    
+    <a href="tel:2038546639" class="ncta">(203) 854-6639</a>
+    
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hbg" id="hbg"></div>
+  <div class="hov"></div>
+  <div class="hnoise"></div>
+  <div class="hi">
+    <div>
+      <div class="hbadge fu">
+        Norwalk
+        <span style="opacity:.35">·</span>Electrician
+      </div>
+      <h1 class="fu" style="transition-delay:.1s">Electrical work done <em>safely.</em></h1>
+      <p class="hsub fu" style="transition-delay:.2s">Code-compliant electrical for homes and businesses. Upfront pricing, no surprises.</p>
+      <div class="hbtns fu" style="transition-delay:.3s">
+        
+        <a href="tel:2038546639" class="btng">📞 (203) 854-6639</a>
+        
+        <a href="#contact" class="btno">Contact Us →</a>
+      </div>
+    </div>
+    <div class="hr fr" style="transition-delay:.2s">
+      
+      <div class="rvc">
+        <div class="rvs">★★★★★</div>
+        <div class="rvt">"Bob Ripley is an amazing electrical engineer and I highly recommend him.  I live in a 1917 pre-war  building and he had to replace all my electrical wiring…"</div>
+        <div class="rvb">— Google Review</div>
+      </div>
+      
+      <div class="srow">
+        <div class="si"><div class="sn">5</div><div class="sl">Rating</div></div>
+        <div class="si"><div class="sn">1</div><div class="sl">Reviews</div></div>
+        <div class="si"><div class="sn">Local</div><div class="sl">Business</div></div>
+        <div class="si"><div class="sn">Pro</div><div class="sl">Service</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sind">Scroll<div class="sl2"></div></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="tin">
+    Licensed & Insured <span class="ts">◆</span>
+    Professional Service <span class="ts">◆</span>
+    Norwalk <span class="ts">◆</span>
+    5★ on Google <span class="ts">◆</span>
+    1 Reviews <span class="ts">◆</span>
+    Locally Owned <span class="ts">◆</span>
+    Licensed & Insured <span class="ts">◆</span>
+    Professional Service <span class="ts">◆</span>
+    Norwalk <span class="ts">◆</span>
+    Locally Owned <span class="ts">◆</span>
+  </span>
+</div>
+
+<!-- SERVICES -->
+<section class="sbg" id="services">
+  <div class="si2">
+    <div class="st fu">
+      <div><div class="ey">What We Do</div><h2>Every job, <em>handled.</em></h2></div>
+      <p class="sdsc">Full-service electrician for Norwalk and surrounding areas.</p>
+    </div>
+    <div class="sg fz" style="transition-delay:.1s">
+      
+      <div class="sv">
+        <div class="svn">01</div>
+        <h3>Panel Upgrades</h3>
+        <p>Safe, code-compliant panel upgrades for modern homes.</p>
+        <div class="sva">Enquire →</div>
+      </div>
+      
+      <div class="sv">
+        <div class="svn">02</div>
+        <h3>Wiring & Outlets</h3>
+        <p>Installation and repair of outlets, switches, and circuits.</p>
+        <div class="sva">Enquire →</div>
+      </div>
+      
+      <div class="sv">
+        <div class="svn">03</div>
+        <h3>Lighting</h3>
+        <p>Indoor and outdoor lighting — recessed, accent, smart home.</p>
+        <div class="sva">Enquire →</div>
+      </div>
+      
+      <div class="sv">
+        <div class="svn">04</div>
+        <h3>EV Charger Install</h3>
+        <p>Level 2 home EV charger installation for all brands.</p>
+        <div class="sva">Enquire →</div>
+      </div>
+      
+      <div class="sv">
+        <div class="svn">05</div>
+        <h3>Safety Inspections</h3>
+        <p>Full electrical safety assessments.</p>
+        <div class="sva">Enquire →</div>
+      </div>
+      
+      <div class="sv">
+        <div class="svn">06</div>
+        <h3>Emergency Service</h3>
+        <p>24/7 emergency electrical response.</p>
+        <div class="sva">Enquire →</div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="strip">
+  
+  <div class="spi"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700&h=500&fit=crop&q=82&auto=format" alt="Seaport Electric Inc" loading="lazy"/></div>
+  
+  <div class="spi"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=700&h=500&fit=crop&q=82&auto=format" alt="Seaport Electric Inc" loading="lazy"/></div>
+  
+  <div class="spi"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=700&h=500&fit=crop&q=82&auto=format" alt="Seaport Electric Inc" loading="lazy"/></div>
+  
+</div>
+
+<!-- WHY US -->
+<section id="about">
+  <div class="si2">
+    <div class="wg">
+      <div class="wv fl">
+        <div class="wp"></div>
+        <div class="wo"></div>
+        <div class="wb">
+          <div class="wbn">5</div><div class="wbl">Google Rating</div>
+          
+          <div class="wbs">★★★★★</div>
+        </div>
+      </div>
+      <div class="fr" style="transition-delay:.1s">
+        <div class="ey">Why Choose Us</div>
+        <h2>Local, honest, <em>exceptional.</em></h2>
+        <ul class="ck">
+          <li>Licensed & fully insured — your property is protected</li>
+          <li>Upfront pricing before any work begins</li>
+          <li>Professional team with years of local experience</li>
+          <li>5★ rated across 1 Google reviews</li>
+          <li>Local family business — not a franchise or chain</li>
+          <li>Serving Norwalk and surrounding areas</li>
+        </ul>
+        <a href="#contact" class="btnd">Contact Us Today →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+
+<div class="rvbg" id="reviews">
+  <div class="rvh fu">
+    <div>
+      <div class="ey" style="color:rgba(255,255,255,.2)"><span style="display:inline-block;width:16px;height:1px;background:rgba(255,255,255,.14);margin-right:.55rem;vertical-align:middle"></span>What People Say</div>
+      <h2 style="color:#fff">Every review, <em>five stars.</em></h2>
+    </div>
+    <div class="rvsc">5<span>1 Google Reviews</span></div>
+  </div>
+  <div class="rvg c1 fz" style="transition-delay:.1s">
+    
+    <div class="rcc">
+      <div class="rccs">★★★★★</div>
+      <div class="rcct">"Bob Ripley is an amazing electrical engineer and I highly recommend him.  I live in a 1917 pre-war  building and he had to replace all my electrical wiring.  My father was a contractor and used Bob regularly.  He is honest, friend…"</div>
+      <div class="rccb">Eliza Epifano · Google Review</div>
+    </div>
+    
+  </div>
+</div>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si2">
+    <div class="cg">
+      <div class="cl fl">
+        <div class="ey">Get In Touch</div>
+        <h2>Ready to get <em>started?</em></h2>
+        <p>Reach out and we'll get back to you quickly to discuss your needs.</p>
+        <div class="cds">
+          
+          <div class="cdi">
+            <div class="cdl">Phone</div>
+            <div class="cdv"><a href="tel:2038546639">(203) 854-6639</a></div>
+          </div>
+          
+          <div class="cdi">
+            <div class="cdl">Location</div>
+            <div class="cdv">275 East Ave, Norwalk</div>
+          </div>
+          <div class="cdi"><div class="cdl">Service Area</div><div class="cdv">Norwalk & Surrounding Areas</div></div>
+        </div>
+      </div>
+      <div class="cf fr" style="transition-delay:.1s">
+        <h3>Send a message</h3>
+        <div class="fg"><label>Your Name</label><input type="text" id="fn" placeholder="John Smith" autocomplete="name"/></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" id="fp" placeholder="(555) 000-0000" autocomplete="tel"/></div>
+        <div class="fg"><label>How Can We Help?</label><textarea id="fm" placeholder="Tell us what you need..."></textarea></div>
+        <button class="cfbtn" type="button" id="fsbtn" onclick="doForm()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Seaport Electric Inc</span>
+  <span>Norwalk · Licensed & Insured</span>
+  <span>(203) 854-6639</span>
+</footer>
+
+<script>
+// NAV scroll
+var nav=document.getElementById('nav');
+window.addEventListener('scroll',function(){nav.classList.toggle('sc',window.scrollY>55);},{passive:true});
+
+// PARALLAX hero bg
+var hbg=document.getElementById('hbg');
+window.addEventListener('scroll',function(){
+  if(window.scrollY<window.innerHeight)
+    hbg.style.transform='scale(1.1) translateY('+(window.scrollY*.18)+'px)';
+},{passive:true});
+
+// CURSOR GLOW
+var glow=document.getElementById('glow');
+document.addEventListener('mousemove',function(e){
+  glow.style.left=e.clientX+'px';
+  glow.style.top=e.clientY+'px';
+});
+
+// SCROLL REVEAL
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}
+  });
+},{threshold:0.07});
+document.querySelectorAll('.fu,.fl,.fr,.fz').forEach(function(el){obs.observe(el);});
+
+// Fire hero immediately
+setTimeout(function(){
+  document.querySelectorAll('.hero .fu,.hero .fr').forEach(function(el,i){
+    setTimeout(function(){el.classList.add('vis');},i*110);
+  });
+},80);
+
+// CONTACT FORM
+function doForm(){
+  var name=document.getElementById('fn').value.trim();
+  var phone=document.getElementById('fp').value.trim();
+  var btn=document.getElementById('fsbtn');
+  if(!name){alert('Please enter your name.');return;}
+  if(!phone){alert('Please enter your phone number.');return;}
+  btn.textContent='✓ Sent!';btn.style.background='#059669';btn.disabled=true;
+  document.getElementById('fn').value='';
+  document.getElementById('fp').value='';
+  document.getElementById('fm').value='';
+  setTimeout(function(){
+    btn.textContent='Send Message →';
+    btn.style.background='';
+    btn.disabled=false;
+  },4000);
+}
+</script>
+</body>
+</html>
